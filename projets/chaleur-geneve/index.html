@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111218">
+  <meta name="description" content="Présentation du CW2 : données MétéoSuisse, Python et pandas, fonctionnement de l’application et captures réelles.">
+  <title>Chaleur à Genève — CW2 · pmaiz</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <!-- Le HTML décrit le contenu ; la feuille partagée donne leur apparence aux trois pages. -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <!-- defer attend la lecture du HTML. Les liens et les textes fonctionnent aussi sans JavaScript. -->
+  <script src="../../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../index.html" aria-label="pmaiz, accueil"><span class="brand-mark" aria-hidden="true">p.</span><span>pmaiz<span class="brand-dot">.</span></span></a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="../../index.html" >Profil</a>
+        <a href="../../index.html#projets" aria-current="location">Projets</a>
+        <a href="https://github.com/pmaiz42">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu" class="project-page">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="../../index.html">Profil</a><span aria-hidden="true">/</span><a href="../../index.html#projets">Projets</a><span aria-hidden="true">/</span><span aria-current="page">Chaleur à Genève</span></nav>
+    <header class="project-hero"><div><p class="eyebrow">CW2 · SÉMINAIRE DE LANGAGES DE PROGRAMMATION</p><h1>Chaleur<br><span>à Genève.</span></h1><p class="project-lead">Des données météorologiques à une application web pour explorer les journées chaudes à Genève-Cointrin.</p><div class="project-actions"><a class="button button-primary" href="https://cw2-chaleur-geneve.onrender.com/">Tester l’application</a><a class="button button-secondary" href="#captures">Voir les captures</a></div></div><aside class="project-facts" aria-label="Repères du projet"><div><span>Contexte</span><strong>Projet universitaire · CW2</strong></div><div><span>Données</span><strong>MétéoSuisse · Genève-Cointrin</strong></div><div><span>Format</span><strong>Application web interactive</strong></div><div><span>Technologies</span><ul class="tags" aria-label="Technologies"><li>Python</li><li>pandas</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div></aside></header>
+
+    <section class="featured-capture" aria-label="Aperçu de l’application"><!-- Le lien ouvre l'image originale sans JavaScript ; le script ajoute seulement l'agrandissement dans la page. -->
+    <figure class="capture ">
+      <a class="capture-link" href="../../assets/images/cw2-apercu.jpg" data-lightbox aria-label="Agrandir : Application Chaleur à Genève : choix de 2025 et du seuil de 30 °C, puis indicateurs annuels">
+        <img src="../../assets/images/cw2-apercu.jpg" alt="Application Chaleur à Genève : choix de 2025 et du seuil de 30 °C, puis indicateurs annuels" loading="lazy" decoding="async">
+        <span class="zoom-label" aria-hidden="true">Agrandir</span>
+      </a>
+      <figcaption>Vue annuelle de 2025, avec un seuil de 30 °C. Capture conservée lors de la préparation de la présentation du CW2.</figcaption>
+    </figure></section>
+    <div class="project-body"><aside class="page-toc"><p>Dans ce projet</p><nav aria-label="Sommaire du projet"><a href="#objectif">La question étudiée</a><a href="#fonctionnement">Des données à l’écran</a><a href="#captures">L’application en images</a><a href="#limites">Les limites</a><a href="#suite">La suite du projet</a></nav></aside>
+    <div class="project-sections">
+      <section id="objectif"><p class="eyebrow">LE POINT DE DÉPART</p><h2>Combien de jours atteignent<br>le seuil de chaleur ?</h2><p>Pour étudier la chaleur à Genève, il faut d’abord préciser ce que l’on souhaite observer. Un pic de température permet d’identifier une journée particulièrement chaude, mais il ne suffit pas à décrire la fréquence de ces journées ni leur répartition au cours de l’année.</p><p>Ce projet utilise donc les températures maximales journalières de Genève-Cointrin afin de compter les jours qui atteignent un seuil choisi. L’objectif est de rendre ces observations plus faciles à explorer, en associant des indicateurs à des graphiques et à une comparaison des étés.</p></section>
+      <section id="fonctionnement"><p class="eyebrow">LE FONCTIONNEMENT</p><h2>Des données à l’écran</h2><p>Les observations sont récupérées directement en ligne auprès de MétéoSuisse. Le traitement Python prépare les dates et les températures, puis pandas permet de sélectionner les périodes, de regrouper les observations et de calculer les indicateurs qui seront présentés dans l’application.</p><ol class="process-list"><li><h3>Lire la source officielle</h3><p>La série homogénéisée NBCN de la station GVE fournit les températures maximales journalières. Le projet s’appuie sur cette station et cette variable, sans les confondre avec une moyenne quotidienne.</p></li><li><h3>Préparer et contrôler</h3><p>Les dates et les températures sont converties dans des formats utilisables. Les absences de mesure sont signalées dans la couverture ; elles ne deviennent pas des températures nulles.</p></li><li><h3>Choisir une période et un seuil</h3><p>L’utilisateur sélectionne une année ou la comparaison des étés, puis applique le seuil souhaité. À 30 °C ou plus, l’interface parle de journées tropicales.</p></li><li><h3>Lire les résultats</h3><p>L’application présente les indicateurs, la courbe des maxima journaliers et les répartitions des journées chaudes. Les graphiques interactifs de l’interface sont dessinés dans le navigateur ; ils sont distincts des exports produits avec Matplotlib côté Python.</p></li></ol><a class="text-link" href="https://data.geo.admin.ch/ch.meteoschweiz.ogd-nbcn/gve/ogd-nbcn_gve_d_historical.csv">Consulter la source MétéoSuisse</a></section>
+      <section id="captures"><p class="eyebrow">LES VUES DE L’APPLICATION</p><h2>Explorer les observations</h2><p>Les captures ci-dessous montrent plusieurs vues de l’application. Chaque image conserve son contexte : une année et un seuil pour la vue annuelle, ou une période de comparaison pour les étés. Elles sont des instantanés ; les réglages se modifient dans l’application elle-même.</p><div class="capture-stack">
+        <!-- Le lien ouvre l'image originale sans JavaScript ; le script ajoute seulement l'agrandissement dans la page. -->
+    <figure class="capture ">
+      <a class="capture-link" href="../../assets/images/cw2-temperature.jpg" data-lightbox aria-label="Agrandir : Courbe des températures maximales journalières de 2025 et ligne du seuil à 30 °C">
+        <img src="../../assets/images/cw2-temperature.jpg" alt="Courbe des températures maximales journalières de 2025 et ligne du seuil à 30 °C" loading="lazy" decoding="async">
+        <span class="zoom-label" aria-hidden="true">Agrandir</span>
+      </a>
+      <figcaption>Maximum journalier · année 2025 · seuil de 30 °C. La ligne pointillée permet de situer les journées par rapport au seuil choisi.</figcaption>
+    </figure>
+        <!-- Le lien ouvre l'image originale sans JavaScript ; le script ajoute seulement l'agrandissement dans la page. -->
+    <figure class="capture ">
+      <a class="capture-link" href="../../assets/images/cw2-comparaison.jpg" data-lightbox aria-label="Agrandir : Indicateurs comparant les étés 1996–2010 et 2011–2025 au seuil de 30 °C">
+        <img src="../../assets/images/cw2-comparaison.jpg" alt="Indicateurs comparant les étés 1996–2010 et 2011–2025 au seuil de 30 °C" loading="lazy" decoding="async">
+        <span class="zoom-label" aria-hidden="true">Agrandir</span>
+      </a>
+      <figcaption>Comparaison des étés 1996–2025 · seuil de 30 °C. L’interface distingue les deux périodes et indique les étés complets retenus.</figcaption>
+    </figure>
+        <!-- Le lien ouvre l'image originale sans JavaScript ; le script ajoute seulement l'agrandissement dans la page. -->
+    <figure class="capture ">
+      <a class="capture-link" href="../../assets/images/cw2-etes.jpg" data-lightbox aria-label="Agrandir : Répartition mensuelle dans la vue de comparaison des étés au seuil de 30 °C">
+        <img src="../../assets/images/cw2-etes.jpg" alt="Répartition mensuelle dans la vue de comparaison des étés au seuil de 30 °C" loading="lazy" decoding="async">
+        <span class="zoom-label" aria-hidden="true">Agrandir</span>
+      </a>
+      <figcaption>Vue de comparaison des étés · seuil de 30 °C. Les graphiques complètent les indicateurs pour observer la répartition de la chaleur.</figcaption>
+    </figure>
+      </div></section>
+      <section id="limites" class="note-panel"><p class="eyebrow">CE QUE L’ANALYSE PERMET DE DIRE</p><h2>Une station, un point de vue</h2><p>Les relevés de Cointrin ne représentent pas toutes les différences de température entre les quartiers de Genève. Il est donc important de garder cette origine en tête lorsque l’on interprète les graphiques, plutôt que d’attribuer automatiquement les mêmes conditions à l’ensemble de la ville.</p><p>De plus, le nombre de jours chauds dépend du seuil choisi et de la disponibilité des mesures. La comparaison estivale porte sur juin, juillet et août et retient les étés complets, avec 92 mesures. Elle décrit les observations selon cette méthode ; elle ne constitue pas une prévision.</p></section>
+      <section id="suite"><p class="eyebrow">DANS MON PARCOURS</p><h2>Relier programmation et données</h2><p>Ce projet permet de relier plusieurs parties du travail informatique : lire une source en ligne, préparer les données, calculer des indicateurs et les rendre consultables dans une interface. Cette page servira aussi à conserver les explications et les captures, puis à documenter les modifications si le projet évolue.</p><div class="project-actions"><a class="button button-primary" href="https://cw2-chaleur-geneve.onrender.com/">Ouvrir l’application</a><a class="button button-secondary" href="../your-own-melody/index.html">Découvrir Your Own Melody</a></div><p class="small-note">L’application est hébergée sur Render. Le premier accès peut demander un temps de démarrage si le service est en veille.</p></section>
+    </div></div>
+  </main>
+  <footer class="site-footer">
+    <div><a class="footer-brand" href="../../index.html">pmaiz.</a><span>Pablo · Genève, Suisse</span></div>
+    <div><a href="mailto:pmaiz.antitrust272@passinbox.com">Me contacter</a><a href="https://github.com/pmaiz42/portfolio">Code du portfolio</a></div>
+  </footer>
+  <!-- Une seule fenêtre sert à toutes les captures. Son contenu est mis à jour au clic. -->
+  <dialog class="lightbox" aria-labelledby="lightbox-caption">
+    <button class="lightbox-close" type="button" autofocus>Fermer <span aria-hidden="true">×</span></button>
+    <img class="lightbox-image" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
+</body>
+</html>
