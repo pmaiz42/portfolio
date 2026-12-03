@@ -244,3 +244,27 @@ body.has-lightbox { overflow: hidden; }
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+/* Photo de profil */
+.avatar {
+  overflow: hidden;
+  background: none;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+}
+
+/* Logo PM sur son fond blanc */
+.brand-logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: white;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
